@@ -1,0 +1,651 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Roof}{\operatorname{Roof}}
+\newcommand{\sink}{\operatorname{sink}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\inn}{\operatorname{in}}
+\newcommand{\qbinom}[2]{\begin{bmatrix}#1\\#2\end{bmatrix}_q}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title[Heaps, Koszul syzygies, and Rogers--Ramanujan reciprocals]{Heaps, Koszul syzygies, and unimodality\\ of Rogers--Ramanujan reciprocals}
+
+\author{}
+
+\subjclass[2020]{05E10 (primary); 05A15, 05A20, 16S37 (secondary)}
+\keywords{heaps of pieces, Rogers--Ramanujan reciprocal, Koszul algebra, syzygy, unimodality, highest-weight multiplicity}
+\date{November 28, 2026}
+
+\begin{document}
+
+\begin{abstract}
+The alternating Rogers--Ramanujan series $D(z,q)$ is the sum of $(-z)^rq^{r^2}/(q;q)_r$ over $r\ge0$, and its reciprocal counts heaps of pieces on a path. Multiplying the reciprocal by the truncation of $D$ after the term $r=K$ and subtracting $1$ gives, up to the sign $(-1)^K$, a series with nonnegative coefficients: it counts heaps weighted by a binomial coefficient in the number of maximal pieces. We study the coefficient polynomials of these remainders in a fixed power $z^m$. When the heap labels are bounded by $B$, each such polynomial is the character of a syzygy module in an explicit $\sltwo$-equivariant Koszul resolution. The quadratic algebra involved is defined by setting every coefficient of the square of a polynomial of degree $B-1$ equal to zero, and it has a quadratic Gr\"obner basis. Consequently every bounded remainder polynomial is symmetric and unimodal, and splits as a nonnegative sum of nested intervals of powers of $q$. We also determine its exact support. For unbounded labels, an injection on marked words shows that the coefficients are strictly increasing, apart from explicitly classified short lengths. The same injection locates the first coefficient changed by the label bound, and gives a combinatorial meaning to the highest-weight multiplicities in a stable range. Positive expansions indexed by orientations of path forests give rationality and the leading asymptotics.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The series}
+Throughout, $q$, $z$, $t$, $u$ are formal variables and all series are formal power series. For $r\ge0$ write
+\[
+(q;q)_r=\prod_{j=1}^r(1-q^j),\qquad(q;q)_0=1,
+\]
+and define the alternating Rogers--Ramanujan series
+\[
+D(z,q)=\sum_{r\ge0}\frac{(-z)^rq^{r^2}}{(q;q)_r}.
+\]
+At $z=-1$ this is the first Rogers--Ramanujan sum $\sum_r q^{r^2}/(q;q)_r$. Since $D$ has constant term $1$, its reciprocal is a well-defined formal power series. For an integer $K\ge0$ we truncate $D$ after the term $r=K$, multiply by $1/D$, and form the signed remainder
+\begin{equation}\label{eq:EK}
+D_K(z,q)=\sum_{r=0}^K\frac{(-z)^rq^{r^2}}{(q;q)_r},\qquad
+E_K(z,q)=(-1)^K\Bigl(\frac{D_K(z,q)}{D(z,q)}-1\Bigr).
+\end{equation}
+For $m\ge0$ let $P_{K,m}(q)=[z^m]E_K(z,q)$ be the coefficient of $z^m$. Here and below, $[z^m]$ and $[q^n]$ denote coefficient extraction, and a coefficient at a negative exponent is $0$.
+
+We shall see in Section~\ref{sec:heaps} that $E_K$ counts heaps of pieces, and that the natural finite version is obtained by allowing only the labels $1,\dots,B$. For integers $B\ge1$ and $r\ge0$ put
+\begin{equation}\label{eq:ABr}
+A_{B,r}(q)=\sum_{\substack{1\le j_1<\dots<j_r\le B\\ j_{i+1}-j_i\ge2}}q^{j_1+\dots+j_r},
+\end{equation}
+the generating function of $r$-element subsets of $\{1,\dots,B\}$ containing no two consecutive integers, weighted by the sum of their elements; $A_{B,0}=1$. Subtracting $2i-1$ from the $i$th element turns such a subset into a weakly increasing sequence in $\{0,\dots,B-2r+1\}$, so
+\begin{equation}\label{eq:ABr-gauss}
+A_{B,r}(q)=q^{r^2}\qbinom{B-r+1}{r}\quad(2r-1\le B),\qquad A_{B,r}=0\quad(2r-1>B),
+\end{equation}
+where $\qbinom{n}{r}=(q;q)_n/((q;q)_r(q;q)_{n-r})$ is the Gaussian binomial coefficient. As $B\to\infty$, $A_{B,r}(q)\to q^{r^2}/(q;q)_r$ coefficientwise. Define the bounded analogues
+\[
+D_B(z,q)=\sum_{r\ge0}(-z)^rA_{B,r}(q),\qquad D_{B,K}(z,q)=\sum_{r=0}^K(-z)^rA_{B,r}(q),
+\]
+\[
+E_{B,K}(z,q)=(-1)^K\Bigl(\frac{D_{B,K}(z,q)}{D_B(z,q)}-1\Bigr),\qquad P_{B,K,m}(q)=[z^m]E_{B,K}(z,q).
+\]
+Each $P_{B,K,m}$ is a polynomial in $q$, because only finitely many heaps have $m$ pieces with labels at most $B$ (Section~\ref{sec:heaps}).
+
+\subsection{Main results}
+A polynomial $P(q)=\sum_np_nq^n$ is \emph{symmetric about} $c\in\frac12\Z$ if $p_n=p_{2c-n}$ for all $n$, and \emph{unimodal} if its coefficient sequence weakly increases and then weakly decreases. Let $\sltwo=\sltwo(\C)$ be the Lie algebra of trace-zero complex $2\times2$ matrices, with Cartan element $h=\mathrm{diag}(-1,1)$. If $M$ is a finite-dimensional $\sltwo$-module and $M[a]$ is the eigenspace of $h$ with eigenvalue $a$, its \emph{character} is the Laurent polynomial $\ch_tM=\sum_{a\in\Z}(\dim M[a])\,t^a$.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $K\ge0$ and $m\ge1$, and put $L=m+K(K+1)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Bounded labels.)} For every $B\ge1$ the Laurent polynomial $t^{-m(B+1)}P_{B,K,m}(t^2)$ is the character of a finite-dimensional $\sltwo$-module, namely the length-$m$ part of a syzygy module of an explicit Koszul resolution. The polynomial $P_{B,K,m}$ is nonzero if and only if $m\ge K+1$ and $B\ge2K+1$. In that case its coefficient of $q^n$ is positive exactly for
+\[
+L\le n\le Bm-K(K+1),
+\]
+both extreme coefficients equal $1$, and $P_{B,K,m}$ is symmetric and unimodal about $m(B+1)/2$.
+\item \textup{(Unbounded labels.)} If $m\ge3$ and $0\le K\le m-2$, then
+\[
+[q^n]P_{K,m}(q)>[q^{n-1}]P_{K,m}(q)\qquad(n\ge L).
+\]
+If $m\ge3$ and $K=m-1$, the same strict inequality holds for every $n\ge m^2$ except $n=m^2+1$, where equality holds.
+\end{enumerate}
+\end{theorem}
+
+The module in part~(a) is constructed in Theorem~\ref{thm:syzygy}, and the support statement is Theorem~\ref{thm:support}. Decomposing the module into irreducibles writes $P_{B,K,m}$ as a nonnegative sum of nested intervals $q^a+q^{a+1}+\dots+q^b$ centred at $m(B+1)/2$ (Corollary~\ref{cor:intervals}). Part~(b) is Theorem~\ref{thm:strict}. Its proof is a direct injection on marked words (Proposition~\ref{prop:injection}), which also gives the remaining exceptions of length one and two. The same injection shows exactly where the label bound first changes a coefficient (Theorem~\ref{thm:onset}), and so interprets the first $B-2K$ highest-weight multiplicities of the module in part~(a) (Corollary~\ref{cor:stable}).
+
+\subsection{Context}
+The interpretation of the Rogers--Ramanujan reciprocal by heaps, and the cancellation behind it, are classical \cite{Andrews,Viennot1,Viennot2}. The binomial weight in the number of maximal pieces, which appears in Proposition~\ref{prop:remainder}, also appears in Kaliszewski's formula for hook coefficients of chromatic symmetric functions \cite{Kaliszewski}. The functional model of the square-coefficient algebra is the bounded version of a construction of Feigin and Stoyanovsky \cite{FeiginStoyanovsky}. Section~\ref{sec:related} makes these connections precise. What is new here is the realization of the finite remainders as syzygy characters, the resulting coefficient inequalities, and the combinatorics of first differences.
+
+\subsection{Organization}
+Section~\ref{sec:heaps} recalls heaps and proves that the remainders count heaps by maximal pieces. Section~\ref{sec:expansions} gives positive expansions and their consequences. Section~\ref{sec:support} determines the support and proves symmetry. Section~\ref{sec:koszul} constructs the Koszul resolution and proves unimodality. Section~\ref{sec:differences} studies first differences. Section~\ref{sec:related} discusses related constructions and an open problem.
+
+\subsection*{Conventions}
+$B$ denotes a positive integer and $K$ a nonnegative integer. For an integer $a\ge0$ let $[a]=\{1,\dots,a\}$, with $[0]=\varnothing$. Binomial coefficients $\binom ab$ with $a\ge0$ are $0$ when $b<0$ or $b>a$. A \emph{composition} of $m$ is a sequence $(a_1,\dots,a_s)$ of positive integers with sum $m$; we write $a\vDash m$ and call $s$ its length.
+
+\section{Heaps and restricted words}\label{sec:heaps}
+
+\subsection{Heaps}
+A \emph{heap} (on the path) is a finite partially ordered set whose elements, called \emph{pieces}, carry positive integer labels, subject to two conditions: any two pieces whose labels differ by at most one are comparable, and the order is the transitive closure of these comparabilities. Isomorphic labelled posets are identified. For a heap $H$ let $|H|$ be its number of pieces, $\wt(H)$ the sum of its labels, and $\rho(H)$ the number of its maximal pieces; all three are $0$ for the empty heap. We allow either all positive integers as labels or only those in $[B]$.
+
+Heaps are conveniently written as words. Reading a word $c=(c_1,\dots,c_m)$ from left to right and placing each new piece above every earlier piece whose label differs from it by at most one produces a heap, and two words produce the same heap exactly when one can be obtained from the other by repeatedly interchanging adjacent letters that differ by at least two \cite{Viennot1,Krattenthaler}. In this picture the piece at position $i$ is maximal if and only if no later letter differs from $c_i$ by at most one.
+
+The product $H_1H_2$ places $H_2$ on top of $H_1$: it keeps both orders, puts each piece of $H_1$ below each piece of $H_2$ whose label differs from it by at most one, and takes the transitive closure. In terms of words it is concatenation. A heap is \emph{trivial} if it is an antichain; equivalently, its labels are distinct and pairwise differ by at least two. The computation preceding \eqref{eq:ABr-gauss} shows that trivial heaps with $r$ pieces have weight generating function $q^{r^2}/(q;q)_r$, or $A_{B,r}(q)$ when the labels are bounded by $B$. Viennot's inversion formula for heaps \cite{Viennot1}, see also \cite{Krattenthaler}, therefore reads
+\begin{equation}\label{eq:inversion}
+\sum_H z^{|H|}q^{\wt(H)}=\frac1{D(z,q)},\qquad\sum_{H:\ \text{labels}\le B}z^{|H|}q^{\wt(H)}=\frac1{D_B(z,q)} .
+\end{equation}
+
+\subsection{The remainders count maximal pieces}
+
+\begin{proposition}\label{prop:remainder}
+For $K\ge0$,
+\begin{equation}\label{eq:remainder}
+E_K(z,q)=\sum_{H\ne\varnothing}\binom{\rho(H)-1}{K}z^{|H|}q^{\wt(H)},
+\end{equation}
+and the same formula with labels restricted to $[B]$ gives $E_{B,K}$. In particular $P_{K,m}$ and $P_{B,K,m}$ have nonnegative coefficients, and they vanish when $m\le K$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:inversion}, $D_K/D$ is the product of the generating function of all heaps with the signed generating function\[\sum_{r\le K}(-z)^r\sum_{T\text{ trivial},\ |T|=r}q^{\wt(T)}\]of trivial heaps with at most $K$ pieces. Writing a heap $G$ as a product $HT$ with $T$ trivial amounts to choosing a set of maximal pieces of $G$ to form $T$; every subset of the maximal pieces works and determines $H$. Hence a heap with $t$ maximal pieces receives the coefficient
+\[
+(-1)^K\sum_{r=0}^{\min(K,t)}(-1)^r\binom tr
+\]
+in $E_K+(-1)^K$. For $t\ge1$ the alternating sum equals $(-1)^K\binom{t-1}{K}$, so the coefficient is $\binom{t-1}{K}$; this is $0$ when $t\le K$. The empty heap has $t=0$ and coefficient $(-1)^K$, which is removed by the subtracted constant in \eqref{eq:EK}. A heap with $m$ pieces has at most $m$ maximal pieces, which gives the vanishing for $m\le K$.
+\end{proof}
+
+\begin{corollary}\label{cor:allK}
+With a further variable $u$,
+\[
+\sum_Hu^{\rho(H)}z^{|H|}q^{\wt(H)}=\frac{D((1-u)z,q)}{D(z,q)},
+\]
+and replacing $D$ by $D_B$ gives the bounded version.
+\end{corollary}
+
+\begin{proof}
+Mark an arbitrary subset of the maximal pieces and give each marked piece the extra factor $u-1$. A heap with $t$ maximal pieces then contributes $\sum_r\binom tr(u-1)^r=u^t$. Splitting off the marked pieces, which form a trivial heap, and using \eqref{eq:inversion} gives the quotient.
+\end{proof}
+
+\subsection{Normal words}
+Let $\cC$ be the set of all finite words $c=(c_1,\dots,c_m)$ of positive integers with
+\begin{equation}\label{eq:restricted}
+c_{i+1}\le c_i+1\qquad(1\le i<m),
+\end{equation}
+and let $\cC_B\subseteq\cC$ consist of the words with all letters at most $B$. These are the restricted compositions in Andrews' identity for the reciprocal \cite{Andrews}. We call them \emph{restricted words}, and write $|c|=m$ and $\wt(c)=c_1+\dots+c_m$. For a nonempty word define its set of \emph{non-final roof positions}
+\begin{equation}\label{eq:roof}
+\Roof(c)=\{\,i<m:\ c_i\ge2+\max(c_{i+1},\dots,c_m)\,\},\qquad\rho(c)=1+|\Roof(c)|.
+\end{equation}
+
+\begin{proposition}\label{prop:normal}
+Every heap is represented by exactly one restricted word, and for that word $\rho(H)=\rho(c)$; the roof positions together with the final position are exactly the positions of the maximal pieces. Consequently
+\[
+E_K(z,q)=\sum_{c\in\cC\setminus\{\varnothing\}}\binom{|\Roof(c)|}{K}z^{|c|}q^{\wt(c)},
+\]
+and the analogous sum over $\cC_B$ gives $E_{B,K}$.
+\end{proposition}
+
+\begin{proof}
+Orient each allowed interchange of adjacent letters as $ab\mapsto ba$ when $b\ge a+2$. Each such move increases the number of inversions of the word, so rewriting terminates. Two moves at disjoint positions commute. The only overlapping situation is a factor $abc$ with $b\ge a+2$ and $c\ge b+2$; then all three letters pairwise commute, and both ways of rewriting end at $cba$. Hence the rewriting system is terminating and locally confluent, and by Newman's lemma each commutation class contains a unique word to which no move applies. A word admits no move exactly when it satisfies \eqref{eq:restricted}.
+
+For the second statement, the piece at position $i$ is maximal precisely when no later letter differs from $c_i$ by at most one. The final position is therefore always maximal. Suppose $i<m$. If some later letter were at least $c_i+2$, then, since by \eqref{eq:restricted} the letters can rise by at most one at each step, the letter $c_i+1$ would occur between position $i$ and that later letter, and position $i$ would not be maximal. So position $i$ is maximal exactly when every later letter is at most $c_i-2$, which is the condition in \eqref{eq:roof}. The formula follows from Proposition~\ref{prop:remainder}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1.0cm,
+  piece/.style={circle,draw,minimum size=0.75cm,inner sep=0pt},
+  top/.style={piece,fill=gray!30}]
+\node[piece] (a) at (1,0) {$1$};
+\node[top] (b) at (2,1) {$2$};
+\node[top] (c) at (4,1) {$4$};
+\node[top] (d) at (6,1) {$6$};
+\draw (a) -- (b);
+\node[anchor=west] at (7.2,0.9) {$c=(6,4,1,2)$};
+\node[anchor=west] at (7.2,0.2) {$\rho(c)=3,\ |c|=4,\ \wt(c)=13$};
+\end{tikzpicture}
+\caption{The heap of the restricted word $c=(6,4,1,2)$. Its non-final roof positions are $1$ and $2$; with the final position they give the three shaded maximal pieces. The word contributes $\binom21z^4q^{13}=2z^4q^{13}$ to $E_1$ and $z^4q^{13}$ to $E_2$.}
+\label{fig:heap}
+\end{figure}
+
+\section{Positive expansions}\label{sec:expansions}
+
+\subsection{Statement}
+We now express $P_{K,m}$ and $P_{B,K,m}$ as finite sums of manifestly nonnegative terms. Let $a=(a_1,\dots,a_s)\vDash m$ and $J\subseteq[s-1]$, and put
+\[
+T_j=\sum_{i=j+1}^sa_i\quad(1\le j<s),\qquad b(a,J)=\sum_{i=1}^sia_i+\sum_{j\in J}T_j.
+\]
+Let $F_J$ be the forest on the vertices $1,\dots,s$ whose edges are $\{i,i+1\}$ for $i\in[s-1]\setminus J$; it is a disjoint union of paths. An \emph{orientation} $O$ of $F_J$ chooses a direction for every edge, and $\sink(O)$ denotes the number of sinks, that is, vertices with no outgoing edge (isolated vertices count). Set
+\begin{equation}\label{eq:Omega}
+\Omega(a,O)=\prod_{i\to j\text{ in }O}\binom{a_i+a_j-1}{a_i},\qquad
+C_K(a,J)=\sum_O\binom{\sink(O)-1}{K}\Omega(a,O),
+\end{equation}
+where empty products are $1$ and $O$ runs over all $2^{s-1-|J|}$ orientations. Finally, for $\ell\ge0$ let
+\[
+h_\ell(x_0,\dots,x_k)=\sum_{\substack{v_0,\dots,v_k\ge0\\v_0+\dots+v_k=\ell}}x_0^{v_0}\cdots x_k^{v_k}
+\]
+be the complete homogeneous symmetric polynomial, with $h_\ell=0$ for $\ell<0$.
+
+\begin{theorem}[Positive expansions]\label{thm:expansions}
+For $m\ge1$ and $0\le K<m$,
+\begin{equation}\label{eq:expansion}
+P_{K,m}(q)=\sum_{a\vDash m}\sum_{J\subseteq[s-1]}C_K(a,J)\,\frac{q^{b(a,J)}}{(1-q^m)\prod_{j\in J}(1-q^{T_j})},
+\end{equation}
+where $s$ is the length of $a$. For every $B\ge1$,
+\begin{equation}\label{eq:expansion-bounded}
+P_{B,K,m}(q)=\sum_{a\vDash m}\sum_{J\subseteq[s-1]}C_K(a,J)\,q^{b(a,J)}\,h_{B-s-|J|}\bigl(1,q^m,(q^{T_j})_{j\in J}\bigr).
+\end{equation}
+Every summand has nonnegative coefficients.
+\end{theorem}
+
+The idea is to separate two kinds of data: which labels are occupied and how often, and how the pieces at neighbouring labels are interleaved.
+
+\subsection{Edge shuffles}
+Fix occupied labels $j_1<\dots<j_s$ with multiplicities $a_1,\dots,a_s>0$, and let $J$ be the set of $i\in[s-1]$ with $j_{i+1}\ge j_i+2$. Two occupied labels interact only if they are consecutive integers, that is, for the edges of $F_J$. In a heap, the pieces with a common label form a chain.
+
+\begin{lemma}\label{lem:shuffles}
+Heaps with these label multiplicities are in bijection with independent choices, one for each edge $\{i,i+1\}$ of $F_J$, of a shuffle (interleaving) of $a_i$ copies of the label $j_i$ with $a_{i+1}$ copies of $j_{i+1}$. Orient each edge toward the label that occurs last in its shuffle. Then the maximal pieces of the heap are exactly the top pieces of the label chains at the sinks of this orientation. For a fixed orientation $O$ the number of heaps is $\Omega(a,O)$.
+\end{lemma}
+
+\begin{proof}
+Restricting a heap to two interacting labels gives a total order on their pieces, hence a shuffle. Conversely, suppose shuffles are given for all edges. Let $\preceq$ be the transitive closure of the union of these total orders and the chain orders at the individual labels. We show by induction on the number of occupied labels that $\preceq$ is a partial order whose restriction to each pair of interacting labels is the given shuffle. Remove an occupied label $\ell$ that is an end vertex of its path component, and let $\ell'$ be its neighbour (if $\ell$ is isolated there is nothing to prove). By induction the remaining labels carry such a partial order $\preceq'$. The pieces at $\ell$ are related only among themselves and to pieces at $\ell'$, through the total order $\tau$ given by the shuffle on $\{\ell,\ell'\}$. Any chain of relations that leaves the pieces of $\ell$ enters and exits through pieces of $\ell'$; since $\tau$ is a total order, such a detour can be replaced by a single relation of $\tau$ between pieces of $\ell'$, and that relation already holds in the chain order at $\ell'$, which is contained in $\preceq'$. Hence adding $\ell$ creates no cycle and no new relation among the old pieces, and the restriction to $\{\ell,\ell'\}$ is $\tau$. Thus each choice of shuffles gives exactly one heap, and restriction recovers the choices.
+
+Only the top piece of a label chain can be maximal, and it is maximal exactly when it lies above the top piece of every neighbouring occupied label, that is, when every edge at that vertex points toward it. This is the sink condition. Finally, if an edge points from $i$ to $j$, its shuffle ends with a copy of the label at $j$; deleting that last letter leaves an arbitrary shuffle of $a_i$ and $a_j-1$ letters, of which there are $\binom{a_i+a_j-1}{a_i}$. The edges are independent, so these numbers multiply.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:expansions}]
+Every increasing sequence of occupied labels with gap set $J$ has a unique description
+\[
+j_1=1+g_0,\qquad j_{i+1}-j_i=\begin{cases}1,&i\notin J,\\2+g_i,&i\in J,\end{cases}\qquad g_0,g_i\ge0,
+\]
+and its total weight is
+\[
+\sum_{i=1}^sa_ij_i=b(a,J)+mg_0+\sum_{j\in J}T_jg_j .
+\]
+By Lemma~\ref{lem:shuffles} and Proposition~\ref{prop:remainder}, the heaps with these occupied labels, each counted with the weight $\binom{\rho(H)-1}{K}$, number $C_K(a,J)$, and all of them have the weight displayed above. Summing each gap independently over $g\ge0$ gives the geometric factors in \eqref{eq:expansion}. With labels bounded by $B$ the constraint is $j_s=s+|J|+g_0+\sum_{j\in J}g_j\le B$. Introducing a slack variable $g_*\ge0$ with $g_*+g_0+\sum_{j\in J}g_j=B-s-|J|$, the sum over gaps becomes the complete homogeneous polynomial in \eqref{eq:expansion-bounded}, where the variable $1=q^0$ accounts for $g_*$.
+\end{proof}
+
+\begin{example}
+Take $a=(1,1,1)$ and $J=\varnothing$. Of the four orientations of the path $1-2-3$, only $1\leftarrow2\rightarrow3$ has two sinks, and all binomial factors equal $1$, so $C_1(a,\varnothing)=1$ and $b(a,\varnothing)=6$. This term contributes $q^6/(1-q^3)$ to $P_{1,3}$. It counts the heaps on three consecutive labels with the middle piece at the bottom; their restricted words are $(t+1,t+2,t)$ for $t\ge1$.
+\end{example}
+
+\subsection{Rationality and growth}
+A sequence $(p_n)$ is \emph{eventually quasipolynomial with period $N$} if for each residue class modulo $N$ it agrees with a polynomial in $n$ for all sufficiently large $n$ in that class.
+
+\begin{corollary}\label{cor:rational}
+Let $m\ge1$ and $0\le K<m$. Then $(q;q)_mP_{K,m}(q)$ is a polynomial, and the coefficients of $P_{K,m}$ are eventually quasipolynomial with period dividing $\operatorname{lcm}(1,\dots,m)$. For $m\ge2$,
+\[
+[q^n]P_{K,m}(q)=\frac{\binom{m-1}{K}}{m!\,(m-1)!}\,n^{m-1}+O(n^{m-2})\qquad(n\to\infty),
+\]
+and $P_{0,1}(q)=q/(1-q)$.
+\end{corollary}
+
+\begin{proof}
+In each term of \eqref{eq:expansion} the exponents $m$ and $T_j$ $(j\in J)$ are distinct elements of $\{1,\dots,m\}$, so the denominator divides $(q;q)_m$. Partial fractions at roots of unity give eventual quasipolynomiality with the stated period. A term has a pole of order $1+|J|\le s\le m$ at $q=1$, with equality only for $s=m$, $a=(1,\dots,1)$ and $J=[m-1]$. Then $F_J$ has no edges, the unique orientation has $m$ sinks, $T_j=m-j$ and $b(a,J)=m^2$, so the term is $\binom{m-1}{K}q^{m^2}/(q;q)_m$, whose leading singular part at $q=1$ is $\binom{m-1}{K}/(m!(1-q)^m)$. At a root of unity of order $e\ge2$ every term has a pole of order at most $\lfloor m/e\rfloor\le m-1$, since its denominator exponents are distinct elements of $\{1,\dots,m\}$. Extracting coefficients gives the estimate, in which $m$ is fixed.
+\end{proof}
+
+\section{Support and symmetry}\label{sec:support}
+
+\begin{theorem}[Support and symmetry]\label{thm:support}
+Let $K\ge0$, $m\ge1$, $B\ge1$. The polynomial $P_{B,K,m}$ is nonzero if and only if $m\ge K+1$ and $B\ge2K+1$. In that case
+\begin{equation}\label{eq:support}
+[q^n]P_{B,K,m}(q)>0\iff m+K(K+1)\le n\le Bm-K(K+1),
+\end{equation}
+both extreme coefficients equal $1$, and
+\begin{equation}\label{eq:symmetry}
+P_{B,K,m}(q)=q^{m(B+1)}P_{B,K,m}(q^{-1}).
+\end{equation}
+For unbounded labels, $[q^n]P_{K,m}(q)>0$ if and only if $m\ge K+1$ and $n\ge m+K(K+1)$, and the first nonzero coefficient is $1$.
+\end{theorem}
+
+\begin{proof}
+Put $r=K+1$. By Proposition~\ref{prop:remainder} a contributing heap has at least $r$ maximal pieces. Maximal pieces are pairwise incomparable, so their labels pairwise differ by at least two, and $r$ of them have label sum at least $1+3+\dots+(2r-1)=r^2$; they also require $B\ge 2r-1=2K+1$. The other $m-r$ pieces have labels at least $1$, so the weight is at least $r^2+m-r=m+K(K+1)$. Reflecting every label by $j\mapsto B+1-j$ preserves which pairs of labels differ by at most one, hence maps heaps to heaps and maximal pieces to maximal pieces, and changes the weight $n$ into $m(B+1)-n$. This proves \eqref{eq:symmetry}, the upper bound in \eqref{eq:support}, and the necessity of $m\ge K+1$ and $B\ge2K+1$.
+
+For sufficiency, first note that the sums of $r$ labels in $[B]$ with pairwise gaps at least two fill every integer from $r^2$ to $r(B-r+1)$. Indeed, after subtracting $2i-1$ from the $i$th smallest label, the entries form a weakly increasing sequence in $\{0,\dots,B-2r+1\}$; to get a sum $v=\alpha r+\gamma$ with $0\le\gamma<r$, take $r-\gamma$ entries equal to $\alpha$ and $\gamma$ entries equal to $\alpha+1$. The sums of $m-r$ arbitrary further labels fill every integer from $m-r$ to $B(m-r)$. Adding the two intervals gives exactly the interval in \eqref{eq:support}. Given such a choice of labels, consider the forest of occupied labels from Section~\ref{sec:expansions}, direct every edge incident to one of the $r$ chosen labels toward it (no edge receives two directions, since the chosen labels are pairwise non-adjacent), and direct the remaining edges arbitrarily. By Lemma~\ref{lem:shuffles} this orientation is realized by at least one heap, which has at least $r$ maximal pieces and therefore contributes positively.
+
+At the lower endpoint equality forces the maximal pieces to have labels $1,3,\dots,2r-1$ and all other pieces to have label $1$. This determines a unique heap, with exactly $r$ maximal pieces and coefficient $\binom{r-1}{K}=1$. Reflection gives the upper endpoint. Finally, any fixed coefficient of $P_{B,K,m}$ agrees with that of $P_{K,m}$ once $B$ exceeds the weight, which gives the unbounded statements.
+\end{proof}
+
+For the shortest nonzero length every piece of a contributing heap is maximal, so the heap is trivial and
+\begin{equation}\label{eq:first-slice}
+P_{K,K+1}(q)=\frac{q^{(K+1)^2}}{(q;q)_{K+1}},\qquad P_{B,K,K+1}(q)=A_{B,K+1}(q).
+\end{equation}
+
+\section{Unimodality from an equivariant Koszul resolution}\label{sec:koszul}
+
+We now construct the modules of Theorem~\ref{thm:main}(a). The plan is as follows. A finite commutative algebra $C_B$, defined by the vanishing of all coefficients of a square, has a quadratic Gr\"obner basis and is therefore Koszul. Its quadratic dual $A_B$ has Hilbert series $1/D_B$ and carries an $\sltwo$-action. The Koszul resolution of the trivial $A_B$-module is $\sltwo$-equivariant and exact, and the remainders are the characters of its syzygy modules. Unimodality then follows from the representation theory of $\sltwo$.
+
+\subsection{Background on quadratic and Koszul algebras}
+All vector spaces, algebras and tensor products in this section are over $\C$. A graded algebra $A=\bigoplus_{m\ge0}A_m$ is \emph{connected} if $A_0=\C$; its \emph{augmentation} $\varepsilon:A\to\C$ is the identity on $A_0$ and zero on $A_m$ for $m>0$, and makes $\C$ the trivial module. For a finite-dimensional space $U$ let $T(U)=\bigoplus_{r\ge0}U^{\otimes r}$ be the tensor algebra. A \emph{quadratic algebra} is a quotient $A=T(U)/(S)$ by the two-sided ideal generated by a subspace $S\subseteq U\otimes U$; it is graded by tensor length. Its \emph{quadratic dual} is $A^!=T(U^*)/(S^\perp)$, where $S^\perp\subseteq U^*\otimes U^*$ is the annihilator of $S$; then $(A^!)^!=A$. A commutative algebra $\C[y_0,\dots,y_d]/I$ with $I$ generated by quadrics is quadratic, with $U=\mathrm{span}(y_i)$ and $S$ spanned by the commutators $y_i\otimes y_j-y_j\otimes y_i$ and the generators of $I$.
+
+For a quadratic algebra put $K_r=\bigcap_{i=0}^{r-2}U^{\otimes i}\otimes S\otimes U^{\otimes(r-2-i)}\subseteq U^{\otimes r}$ for $r\ge2$, with $K_1=U$ and $K_0=\C$. One has $K_r=(A^!_r)^*$, the annihilator in $U^{\otimes r}$ of the degree-$r$ part of the ideal $(S^\perp)$. The \emph{Koszul complex} of $A$ is
+\begin{equation}\label{eq:koszul-complex}
+\cdots\xrightarrow{d_3}A\otimes K_2\xrightarrow{d_2}A\otimes K_1\xrightarrow{d_1}A\otimes K_0\xrightarrow{\varepsilon}\C\to0,
+\qquad d_r(a\otimes v_1\otimes\cdots\otimes v_r)=av_1\otimes v_2\otimes\cdots\otimes v_r,
+\end{equation}
+which is a complex of free left $A$-modules because $K_r\subseteq U\otimes K_{r-1}$ and $S$ maps to zero in $A$. The algebra $A$ is \emph{Koszul} if this complex is exact; equivalently, the trivial module has a graded free resolution whose $r$th term is generated in degree $r$. We use two standard facts \cite[Chapters~2 and~4]{PolishchukPositselski}; see also \cite[Section~1]{IyuduShkarin}.
+\begin{enumerate}[label=\textup{(K\arabic*)}]
+\item $A$ is Koszul if and only if $A^!$ is Koszul. In that case the Hilbert series satisfy\\ $\Hilb_A(z)\,\Hilb_{A^!}(-z)=1$.
+\item A commutative quadratic algebra $\C[y_0,\dots,y_d]/I$ whose ideal $I$ has a Gr\"obner basis of quadrics, for some monomial order, is Koszul.
+\end{enumerate}
+When $A$ carries an extra grading (an auxiliary weight) that is respected by $S$, all of this holds weight by weight, and the identity in (K1) holds with each power of $z$ refined by weight.
+
+\subsection{The square-coefficient algebra}
+Fix $B\ge1$ and put $d=B-1$. In the polynomial ring $S_B=\C[y_0,\dots,y_d]$ let
+\[
+Y(t)=\sum_{i=0}^dy_it^i,\qquad f_s=[t^s]\,Y(t)^2=\sum_{\substack{i+j=s\\0\le i,j\le d}}y_iy_j\qquad(0\le s\le2d),
+\]
+and define
+\[
+C_B=S_B/(f_0,\dots,f_{2d}),
+\]
+the quotient by all $2d+1=2B-1$ coefficients of $Y(t)^2$. Give each $y_i$ length $1$ and auxiliary weight $i+1$. For a space $M$ graded by length $m$ and auxiliary weight $n$, with finite-dimensional pieces $M_{m,n}$, write $\Hilb_qM_m=\sum_n(\dim M_{m,n})q^n$ and $\Hilb_{z,q}M=\sum_{m,n}(\dim M_{m,n})z^mq^n$.
+
+\begin{lemma}[Functional model]\label{lem:functional}
+Let $r\ge1$. A linear functional $\varphi$ on $(S_B)_r$ is determined by the polynomial $F_\varphi(t_1,\dots,t_r)=\varphi\bigl(Y(t_1)\cdots Y(t_r)\bigr)$, and $\varphi$ vanishes on the degree-$r$ part of the ideal $(f_0,\dots,f_{2d})$ if and only if
+\[
+F_\varphi=\Delta(t)^2g(t_1,\dots,t_r),\qquad\Delta(t)=\prod_{i<j}(t_j-t_i),
+\]
+with $g$ symmetric of degree at most $e=B-2r+1$ in each variable. In particular $(C_B)_r=0$ if $e<0$, and
+\begin{equation}\label{eq:hilbert-C}
+\Hilb_q(C_B)_r=A_{B,r}(q)\qquad(r\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The map $\varphi\mapsto F_\varphi$ is an isomorphism from the dual of $(S_B)_r$ onto symmetric polynomials of degree at most $d$ in each variable: the coefficient of $t_1^{i_1}\cdots t_r^{i_r}$ in $F_\varphi$ is $\varphi(y_{i_1}\cdots y_{i_r})$. For $r=1$ the ideal has no degree-one part and the claim is immediate, so let $r\ge2$. The coefficients of $F_\varphi(t,t,t_3,\dots,t_r)=\varphi\bigl(Y(t)^2Y(t_3)\cdots Y(t_r)\bigr)$ are the values of $\varphi$ on the products of the $f_s$ with all monomials of degree $r-2$, which span the degree-$r$ part of the ideal. So $\varphi$ kills that part if and only if $F_\varphi$ vanishes on the diagonal $t_1=t_2$, and by symmetry on every diagonal $t_i=t_j$. A symmetric polynomial vanishing on the diagonal $t_i=t_j$ is divisible by $(t_i-t_j)^2$: it is divisible by $t_i-t_j$, and the quotient is antisymmetric in $t_i,t_j$ and hence vanishes on the diagonal again. The distinct factors $t_i-t_j$ are coprime, so $\Delta^2$ divides $F_\varphi$, and the quotient $g$ is symmetric. Since $\Delta^2$ has degree $2(r-1)$ in each variable, $g$ has degree at most $d-2(r-1)=e$ in each variable. Conversely every such $\Delta^2g$ has the required properties.
+
+Symmetric polynomials of degree at most $e$ in each of $r$ variables have the monomial symmetric basis indexed by partitions $e\ge\lambda_1\ge\dots\ge\lambda_r\ge0$, whose total-degree generating function is $\qbinom{e+r}{r}=\qbinom{B-r+1}{r}$. Multiplying by $\Delta^2$ adds $r(r-1)$ to the total degree, and passing from the indices $i$ to the auxiliary weights $i+1$ adds $r$. This gives $q^{r^2}\qbinom{B-r+1}r=A_{B,r}(q)$ by \eqref{eq:ABr-gauss}.
+\end{proof}
+
+\begin{lemma}[Quadratic Gr\"obner basis]\label{lem:groebner}
+Order monomials of $S_B$ first by total degree, then by the weight $\sum_iw_i\alpha_i$ of $y^\alpha$ with $w_i=d^2+1-i^2$ (larger weight meaning larger monomial), and break the remaining ties by any monomial order. Then $f_0,\dots,f_{2d}$ is a Gr\"obner basis, with initial ideal
+\[
+\inn(f_0,\dots,f_{2d})=\mathcal N:=(y_0^2,\dots,y_d^2,\ y_0y_1,\dots,y_{d-1}y_d).
+\]
+Consequently $C_B$ is a Koszul algebra.
+\end{lemma}
+
+\begin{proof}
+For fixed $s=i+j$ the weight $w_i+w_j=2d^2+2-(i^2+j^2)$ is largest exactly when $\{i,j\}=\{\lfloor s/2\rfloor,\lceil s/2\rceil\}$. So the leading monomial of $f_s$ is $y_{s/2}^2$ for even $s$ and $y_{(s-1)/2}y_{(s+1)/2}$ for odd $s$, and $\mathcal N\subseteq\inn(f_0,\dots,f_{2d})$. The monomials of degree $r$ outside $\mathcal N$ are the products of $r$ distinct, pairwise non-consecutive variables, and their auxiliary-weight generating function is $A_{B,r}(q)$. By Lemma~\ref{lem:functional} this is also the generating function of $(C_B)_r$, which equals that of the standard monomials of $\inn(f_0,\dots,f_{2d})$. Since $\mathcal N$ is contained in the initial ideal and both quotients have the same dimension in every degree and weight, the two ideals coincide. Koszulness follows from (K2).
+\end{proof}
+
+\subsection{The dual algebra and the \texorpdfstring{$\sltwo$}{sl2}-action}
+Let $V=\Sym^dC^2$ be the space of binary forms of degree $d=B-1$ in variables $X,Y$, with basis
+\[
+x_j=X^{B-j}Y^{j-1}\qquad(1\le j\le B).
+\]
+Let $\sltwo$ act by $e=Y\partial_X$, $f=X\partial_Y$ and $h=[e,f]=Y\partial_Y-X\partial_X$, so that
+\[
+ex_j=(B-j)x_{j+1},\qquad fx_j=(j-1)x_{j-1},\qquad hx_j=(2j-B-1)x_j,
+\]
+with $x_0=x_{B+1}=0$. Identify $y_{j-1}$ with the basis of $V^*$ dual to $x_j$. Multiplication of binary forms gives an $\sltwo$-equivariant surjection
+\[
+\mu:\Sym^2V\to\Sym^{2d}\C^2,\qquad x_ix_j\mapsto X^{2B-i-j}Y^{i+j-2}.
+\]
+Embed $\Sym^2V$ in $V\otimes V$ by $vw\mapsto(v\otimes w+w\otimes v)/2$. Under the induced pairing, the functional on $\Sym^{2d}\C^2$ dual to $X^{2d-s}Y^s$ pulls back under $\mu$ to $f_s$; hence the span of the $f_s$ is the image of $\mu^*$, and the defining ideal of $C_B$ is $\sltwo$-stable. Define
+\begin{equation}\label{eq:AB}
+A_B=T(V)/(R),\qquad R=\ker\bigl(\mu:\Sym^2V\to\Sym^{2d}\C^2\bigr)\subseteq V\otimes V.
+\end{equation}
+Then $A_B=C_B^!$: an element of $V\otimes V$ that annihilates all commutators $y_i\otimes y_j-y_j\otimes y_i$ is symmetric, and a symmetric tensor annihilates all $f_s$ exactly when $\mu$ kills it. Since $R$ is an $\sltwo$-submodule, $\sltwo$ acts on $A_B$ by derivations. By (K1) and Lemma~\ref{lem:groebner}, $A_B$ is Koszul.
+
+Give $x_j$ auxiliary weight $j$, so that a word in the $x_j$ has auxiliary weight equal to its label sum, and its Cartan weight (eigenvalue of $h$) is $2n-m(B+1)$ if it has length $m$ and auxiliary weight $n$. For $A=A_B$ the spaces $K_r$ of \eqref{eq:koszul-complex} are $K_r=(C_B)^*_r$, and the pairing matches a word in the $x_j$ with the monomial in the $y_{j-1}$ having the same auxiliary weight. Hence, by \eqref{eq:hilbert-C},
+\begin{equation}\label{eq:char-K}
+\ch_tK_r=t^{-r(B+1)}A_{B,r}(t^2).
+\end{equation}
+Taking the alternating sum of Hilbert series in the exact Koszul complex, or applying (K1), gives
+\begin{equation}\label{eq:hilbert-A}
+\Hilb_{z,q}A_B=\frac1{\sum_{r\ge0}(-z)^rA_{B,r}(q)}=\frac1{D_B(z,q)} .
+\end{equation}
+Every length component is finite dimensional, so all these identities hold coefficient by coefficient.
+
+The terms $K_r$ can be identified explicitly. Homogenizing the functional model, write each variable $t_i$ as a pair $(X_i,Y_i)$; then $\Delta^2$ becomes $\prod_{i<j}(X_iY_j-X_jY_i)^2$, which is invariant under the diagonal action of $SL_2$, and dividing it out leaves symmetric tensors of binary forms of degree $B-2r+1$. Thus
+\begin{equation}\label{eq:equivariant-terms}
+K_r\cong(C_B)^*_r\cong\Sym^r\bigl(\Sym^{B-2r+1}\C^2\bigr)\qquad(1\le r\le(B+1)/2).
+\end{equation}
+This identification is not needed below, but it describes the terms of the resolution.
+
+\begin{proposition}[Normal words]\label{prop:normal-AB}
+The algebra $A_B$ is defined by the relations
+\begin{equation}\label{eq:relations}
+x_ix_j+x_jx_i=x_{i+1}x_{j-1}+x_{j-1}x_{i+1}\qquad(1\le i<j\le B,\ j\ge i+2),
+\end{equation}
+and a basis of $A_B$ consists of the words $x_{c_1}\cdots x_{c_m}$ with $c\in\cC_B$ (including the empty word).
+\end{proposition}
+
+\begin{proof}
+Both sides of \eqref{eq:relations} map under $\mu$ to twice the same binary monomial, so the relations lie in $R$. In the degree-lexicographic order with $x_1>\dots>x_B$, their leading words are the distinct words $x_ix_j$ with $j\ge i+2$, so they are linearly independent; there are $(B-1)(B-2)/2=\dim\Sym^2V-\dim\Sym^{2d}\C^2=\dim R$ of them, so they span $R$. Rewriting with these relations terminates, so the words avoiding every factor $x_ix_j$ with $j\ge i+2$, namely the restricted words, span $A_B$. By Proposition~\ref{prop:normal} and \eqref{eq:inversion} their bigraded generating function is $1/D_B$, which by \eqref{eq:hilbert-A} is the Hilbert series of $A_B$. Hence these words are linearly independent.
+\end{proof}
+
+The multiplication of $A_B$ is not that of the heap monoid algebra (in which letters differing by at least two commute), but the two algebras have the same normal words and the same bigraded dimensions. The point of the relations \eqref{eq:relations} is that they are $\sltwo$-stable.
+
+\subsection{Remainders as syzygy characters}
+Write $Q_r=A_B\otimes K_r$ for the terms of the Koszul complex \eqref{eq:koszul-complex} of $A_B$, graded by total length; the length-$m$ part of $Q_r$ is $(A_B)_{m-r}\otimes K_r$. The differentials preserve length and auxiliary weight and commute with $\sltwo$.
+
+\begin{theorem}[Character realization]\label{thm:syzygy}
+Let $B\ge1$, $K\ge0$, $m\ge1$. Define the syzygy modules $W_{B,0}=\ker\varepsilon$ and $W_{B,K}=\ker d_K$ for $K\ge1$. They are graded $A_B$-modules and $\sltwo$-modules, and
+\begin{equation}\label{eq:syzygy-char}
+\ch_t(W_{B,K})_m=t^{-m(B+1)}P_{B,K,m}(t^2).
+\end{equation}
+In particular every nonzero $P_{B,K,m}(q)$ is symmetric and unimodal about $m(B+1)/2$.
+\end{theorem}
+
+\begin{proof}
+By exactness, $W_{B,K}=\operatorname{im}d_{K+1}$, and for $K\ge1$ there are short exact sequences of $\sltwo$-modules
+\[
+0\to W_{B,K}\to Q_K\xrightarrow{d_K}W_{B,K-1}\to0 .
+\]
+For $m>0$ we have $(W_{B,0})_m=(A_B)_m$. Iterating, and using \eqref{eq:hilbert-C} and \eqref{eq:hilbert-A}, gives in auxiliary weight
+\[
+\Hilb_q(W_{B,K})_m=\sum_{r=0}^K(-1)^{K-r}A_{B,r}(q)\,[z^{m-r}]\frac1{D_B(z,q)}=P_{B,K,m}(q),
+\]
+with length components of negative length equal to zero; the length-zero correction is exactly the subtracted constant in $E_{B,K}$. Converting auxiliary weight $n$ into Cartan weight $2n-m(B+1)$ gives \eqref{eq:syzygy-char}.
+
+Every finite-dimensional $\sltwo$-module is a direct sum of irreducibles, and the irreducible module of highest weight $a$ has character $t^{-a}+t^{-a+2}+\dots+t^a$. In length $m$ all Cartan weights have the parity of $m(B+1)$, by \eqref{eq:char-K} and the weights of $V$. So each irreducible summand of $(W_{B,K})_m$ contributes to $P_{B,K,m}(q)$ an interval of consecutive powers of $q$ with coefficient $1$, centred at $m(B+1)/2$. These intervals are nested, so their sum is symmetric and weakly increasing up to the centre.
+\end{proof}
+
+\begin{corollary}[Interval expansion]\label{cor:intervals}
+Suppose $m\ge K+1$ and $B\ge2K+1$, and put $L=m+K(K+1)$, $U=Bm-K(K+1)$ and $N=U-L$. There are nonnegative integers $\mu_0,\dots,\mu_{\lfloor N/2\rfloor}$ with $\mu_0=1$ such that
+\begin{equation}\label{eq:intervals}
+P_{B,K,m}(q)=q^L\sum_{j=0}^{\lfloor N/2\rfloor}\mu_j\,q^j[N-2j+1]_q,\qquad[a]_q=1+q+\dots+q^{a-1}.
+\end{equation}
+Writing $p_n=[q^n]P_{B,K,m}$, one has $\mu_j=p_{L+j}-p_{L+j-1}$, and $\mu_j$ is the multiplicity of the irreducible of highest weight $N-2j$ in $(W_{B,K})_m$.
+\end{corollary}
+
+\begin{proof}
+By Theorems~\ref{thm:syzygy} and~\ref{thm:support}, the intervals in the proof above lie in $[L,U]$ and are centred at $(L+U)/2$. An interval beginning at $L+j$ therefore ends at $U-j$ and has $N-2j+1$ terms. The difference $p_{L+j}-p_{L+j-1}$ counts the intervals that begin at $L+j$ (note $p_{L-1}=0$), and $\mu_0=p_L=1$.
+\end{proof}
+
+\begin{example}
+For $B=5$, $K=1$, $m=4$ one has $L=6$, $U=18$, $N=12$ and
+\[
+P_{5,1,4}(q)=q^6\bigl([13]_q+2q[11]_q+3q^2[9]_q+4q^3[7]_q+2q^4[5]_q+3q^5[3]_q\bigr).
+\]
+Thus $(W_{5,1})_4$ is the sum of irreducibles of highest weights $12,10,8,6,4,2$ with multiplicities $1,2,3,4,2,3$. The first three multiplicities are explained by marked words in Section~\ref{sec:differences}.
+\end{example}
+
+\begin{corollary}[Monotonicity for unbounded labels]\label{cor:monotone}
+For every $K\ge0$ and $m\ge1$ the coefficients of $P_{K,m}(q)$ are nondecreasing. Equivalently,
+\[
+(1-q)P_{K,m}(q)\in\Z_{\ge0}[[q]],\qquad(1-q)E_K(z,q)\in\Z_{\ge0}[[z,q]].
+\]
+\end{corollary}
+
+\begin{proof}
+Fix $n\ge0$ and choose $B$ with $B\ge n+1$ and $m(B+1)\ge2(n+1)$. Every heap of weight at most $n+1$ has all labels at most $B$, so the coefficients of $q^n$ and $q^{n+1}$ in $P_{K,m}$ and $P_{B,K,m}$ agree. Both degrees lie at or below the centre $m(B+1)/2$ of the bounded polynomial, so Theorem~\ref{thm:syzygy} gives $[q^n]P_{K,m}\le[q^{n+1}]P_{K,m}$ (trivially if $P_{B,K,m}=0$). The statement for $E_K$ follows coefficient by coefficient in $z$, since $[z^0]E_K=0$.
+\end{proof}
+
+\begin{remark}
+Unimodality cannot be strengthened to log-concavity. For instance $P_{4,0,2}(q)=q^2(1+2q+2q^2+3q^3+2q^4+2q^5+q^6)$; its coefficients in degrees $3,4,5$ are $2,2,3$, and $2^2<2\cdot3$.
+\end{remark}
+
+\section{First differences and stable multiplicities}\label{sec:differences}
+
+We now interpret the first differences of $P_{K,m}$ directly, without representation theory. This gives strict monotonicity with a complete list of exceptions, and describes the highest-weight multiplicities near the ends of the bounded polynomials.
+
+Fix $m\ge1$ and $K\ge0$. A \emph{marked word} of length $m$ is a pair $(c,S)$ with $c\in\cC$, $|c|=m$, $S\subseteq\Roof(c)$ and $|S|=K$, where $\Roof(c)$ is the set \eqref{eq:roof} of non-final roof positions. The final position is never marked. By Proposition~\ref{prop:normal} there are $\binom{|\Roof(c)|}{K}$ markings of $c$, so the weight generating function $\sum_{(c,S)}q^{\wt(c)}$ of marked words of length $m$ is $P_{K,m}(q)$.
+
+\begin{proposition}[First-letter injection]\label{prop:injection}
+The map
+\[
+\bigl((c_1,c_2,\dots,c_m),S\bigr)\longmapsto\bigl((c_1+1,c_2,\dots,c_m),S\bigr)
+\]
+is an injection from marked words of length $m$ into themselves, raising the weight by one. For $m\ge2$ the marked words outside its image, called \emph{boundary words}, are exactly the two disjoint classes
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $1\notin S$ and $c_1=\max(1,c_2-1)$;
+\item $1\in S$ and $c_1=2+\max(c_2,\dots,c_m)$.
+\end{enumerate}
+For $m=1$ the only boundary word is $((1),\varnothing)$ when $K=0$, and there is none when $K>0$. For every $m\ge1$ the weight generating function of boundary words is $(1-q)P_{K,m}(q)$.
+\end{proposition}
+
+\begin{proof}
+Raising the first letter preserves \eqref{eq:restricted}. It does not change whether a position $i\ge2$ is a roof position, since that depends only on the letters after $i$, and it can create but not destroy a roof at position $1$. So the marking remains valid, and lowering the first letter recovers the preimage; the map is injective. Fix the suffix $v=(c_2,\dots,c_m)$. If position $1$ is unmarked, the admissible first letters are those $\ge\max(1,c_2-1)$; if it is marked, they are those $\ge2+\max(v)$. A preimage exists exactly when the first letter exceeds the smallest admissible value, which identifies the complement. Since the image has generating function $qP_{K,m}(q)$, the complement has generating function $(1-q)P_{K,m}(q)$. For $m=1$ the set $\Roof(c)$ is empty, so only $K=0$ occurs, and the complement is the word $(1)$.
+\end{proof}
+
+\begin{corollary}\label{cor:diff-formula}
+For $m\ge2$ let $\cC^{(m-1)}$ be the set of restricted words of length $m-1$. Then
+\begin{equation}\label{eq:diff-formula}
+(1-q)P_{K,m}(q)=\sum_{v\in\cC^{(m-1)}}q^{\wt(v)}\Bigl(\binom{|\Roof(v)|}{K}q^{\max(1,v_1-1)}+\binom{|\Roof(v)|}{K-1}q^{\max(v)+2}\Bigr).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Write a boundary word as a first letter followed by $v$. The roof positions of $c$ after the first are the non-final roof positions of $v$, shifted by one. In class (i) all $K$ marks lie among them; in class (ii) the first position is marked and the other $K-1$ marks lie among them.
+\end{proof}
+
+\begin{theorem}[Strict growth and its exceptions]\label{thm:strict}
+Let $p_{K,m}(n)=[q^n]P_{K,m}(q)$, with $p_{K,m}(n)=0$ for $n<0$, and $L=m+K(K+1)$. If $m\ge3$ and $0\le K\le m-2$, then
+\begin{equation}\label{eq:strict}
+p_{K,m}(n)-p_{K,m}(n-1)>0\qquad(n\ge L).
+\end{equation}
+In the remaining nonzero cases
+\begin{align}
+(1-q)P_{0,1}(q)&=q,\label{eq:exc1}\\
+(1-q)P_{0,2}(q)&=q^2+\frac{q^3}{1-q^2},\label{eq:exc2}\\
+(1-q)P_{m-1,m}(q)&=\frac{q^{m^2}}{\prod_{j=2}^m(1-q^j)}\qquad(m\ge2).\label{eq:exc3}
+\end{align}
+In particular, for $m\ge3$ and $K=m-1$ the only vanishing first difference in a degree $n\ge m^2$ is at $n=m^2+1$. For $m\le K$ the remainder $P_{K,m}$ is zero.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:injection} it suffices to exhibit a boundary word of length $m$ of every weight $n\ge L$. Appending a letter $1$ to a boundary word gives a boundary word: it preserves \eqref{eq:restricted}, every marked roof position, and the boundary condition, and it raises both length and weight (and hence $L$) by one. It is therefore enough to treat $m=3$ when $K=0$ and $m=K+2$ when $K\ge1$.
+
+\emph{$K=0$, $m=3$, $L=3$.} The word $(1,1,1)$ has weight $3$. The words $(\alpha,\alpha+1,1)$ and $(\alpha,\alpha+1,2)$ with $\alpha\ge1$ lie in class (i) and have weights $2\alpha+2$ and $2\alpha+3$, covering every weight at least $4$.
+
+\emph{$K=1$, $m=3$, $L=5$.} The words $(3+\tau,1+\tau,1)$, $\tau\ge0$, with the first position marked, lie in class (ii) and have weights $5+2\tau$. The word $(2,3,1)$ with the second position marked lies in class (i) and has weight $6$. The words $(4+\tau,2+\tau,2)$, $\tau\ge0$, with the first position marked, lie in class (ii) and have weights $8+2\tau$.
+
+\emph{$K=2$, $m=4$, $L=10$.} With their first two positions marked, the words $(5+\tau,3+\tau,1,1)$ for $\tau\ge0$ and $(5+\tau,3+\tau,2,1)$ for $\tau\ge1$ lie in class (ii) and have weights $10+2\tau$ and $11+2\tau$. The missing weight $11$ is supplied by $(5,2,3,1)$ with its first and third positions marked, which also lies in class (ii).
+
+\emph{$K\ge3$, $m=K+2$.} For $\tau\ge0$ consider
+\begin{gather*}
+(2K+1+\tau,\ 2K-1+\tau,\ 2K-3,\ 2K-5,\dots,3,\ 1,\ 1),\\
+(2K+1+\tau,\ 2K-1+\tau,\ 2K-3,\ 2K-5,\dots,5,\ 2,\ 3,\ 1),
+\end{gather*}
+where a descending run whose upper end is below its lower end is empty (so for $K=3$ the second word is $(7+\tau,5+\tau,2,3,1)$). Each word is restricted, has length $K+2$, and has exactly $K$ non-final roof positions; mark all of them. Its first letter exceeds the maximum of the rest by exactly $2$, so it lies in class (ii). The weights are $L+2\tau$ and $L+2\tau+1$. This proves \eqref{eq:strict}.
+
+Formula \eqref{eq:exc1} follows from $P_{0,1}=q/(1-q)$. For $m=2$ and $K=0$, formula \eqref{eq:diff-formula} gives $\sum_{\alpha\ge1}q^{\alpha+\max(1,\alpha-1)}=q^2+q^3/(1-q^2)$, which is \eqref{eq:exc2}. For $K=m-1$, formula \eqref{eq:first-slice} gives $P_{m-1,m}=q^{m^2}/(q;q)_m$, which is \eqref{eq:exc3}. When $m\ge3$ every integer at least $2$ is a nonnegative combination of $2$ and $3$, while $1$ is not a combination of $2,\dots,m$; this gives the single exception.
+\end{proof}
+
+\begin{theorem}[Onset of the finite-bound correction]\label{thm:onset}
+Suppose $m\ge K+1$ and $B\ge\max(2,2K+1)$, and put $L=m+K(K+1)$ and $\beta=B-2K$. Then the difference $P_{K,m}(q)-P_{B,K,m}(q)$ has nonnegative coefficients, and
+\begin{equation}\label{eq:onset}
+P_{K,m}(q)-P_{B,K,m}(q)=q^{L+\beta}+O(q^{L+\beta+1}),
+\end{equation}
+where $O(q^a)$ denotes a formal series divisible by $q^a$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:remainder} the difference counts, with the weights $\binom{\rho(H)-1}{K}$, the heaps that contain a label greater than $B$; in particular it is nonnegative. Let $H$ be such a heap with at least $K+1$ maximal pieces, and let $M\ge B+1$ be its largest label.
+
+If some piece labelled $M$ is maximal, choose it together with $K$ other maximal pieces. Their labels pairwise differ by at least two, so they sum to at least $K^2$, and every remaining piece has label at least $1$. The weight is therefore at least
+\[
+(B+1)+K^2+(m-K-1)=L+\beta .
+\]
+If no piece labelled $M$ is maximal (which requires $m\ge K+2$), choose $K+1$ maximal pieces, with label sum at least $(K+1)^2$, together with one piece labelled $M$. The weight is at least
+\[
+(B+1)+(K+1)^2+(m-K-2)=L+B\ge L+\beta .
+\]
+
+For $K\ge1$ the second bound is strict, and equality in the first forces the maximal labels to be $1,3,\dots,2K-1$ and $B+1$, with every other piece labelled $1$. Since $B+1\ge2K+2$, these labels are pairwise non-adjacent apart from the repeated label $1$, so they determine a unique heap; it has exactly $K+1$ maximal pieces and coefficient $\binom KK=1$. For $K=0$ both bounds equal $L+B$, and equality in either case forces one piece labelled $B+1$ and all other pieces labelled $1$. Because $B\ge2$, the piece labelled $B+1$ is not adjacent to any piece labelled $1$ and is therefore maximal, so the second case does not occur. The heap is again unique, with coefficient $\binom{0}{0}=1$. This proves \eqref{eq:onset}.
+\end{proof}
+
+\begin{corollary}[Stable multiplicities]\label{cor:stable}
+Under the hypotheses of Theorem~\ref{thm:onset}, let $N=Bm-K(K+1)-L$ and let $\mu_j$ be the multiplicities in \eqref{eq:intervals}. For $0\le j<\beta$ with $j\le\lfloor N/2\rfloor$, $\mu_j$ equals the number of boundary words of length $m$ and weight $L+j$; in particular it does not depend on $B$ in this range. If $\beta\le\lfloor N/2\rfloor$, then
+\[
+\mu_\beta=[q^{L+\beta}](1-q)P_{K,m}(q)-1 .
+\]
+When $m\ge3$ and $K\le m-2$, all multiplicities $\mu_j$ with $j<\beta$ are positive.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:intervals}, $\mu_j$ is the first difference of $P_{B,K,m}$ at degree $L+j$. By \eqref{eq:onset} the coefficients of $P_{B,K,m}$ and $P_{K,m}$ agree below degree $L+\beta$, and differ by exactly $1$ at degree $L+\beta$. Proposition~\ref{prop:injection} identifies the first differences of $P_{K,m}$ with boundary-word counts, and Theorem~\ref{thm:strict} gives positivity.
+\end{proof}
+
+\begin{example}
+For $m=4$ and $K=1$ we have $L=6$, and the first differences of $P_{1,4}$ begin $1,2,3,5,5,8,8$. For $B=5$, $\beta=3$, so the stable range is $j<3$ and $\mu_0,\mu_1,\mu_2=1,2,3$. At $j=3$ the first finite-bound correction subtracts one, giving $\mu_3=5-1=4$, in agreement with the example after Corollary~\ref{cor:intervals}. The boundary words describe this stable range only; they do not give a model for the multiplicities near the centre.
+\end{example}
+
+\section{Graph-Schur functions and related constructions}\label{sec:related}
+
+\subsection{Graph-Schur hooks}
+Let $G$ be the path graph with vertex set $[B]$ and edges $\{j,j+1\}$. A vertex set is \emph{independent} if it contains no edge. In this subsection $\xi=(\xi_1,\dots,\xi_B)$ are commuting variables. Put
+\[
+e^G_r(\xi)=\sum_{\substack{S\subseteq[B]\text{ independent}\\|S|=r}}\prod_{j\in S}\xi_j,\qquad
+\sum_{m\ge0}h^G_m(\xi)z^m=\Bigl(\sum_{r\ge0}(-z)^re^G_r(\xi)\Bigr)^{-1}.
+\]
+Let $\Lambda_\Q$ be the ring of symmetric functions over $\Q$, with elementary symmetric functions $e_r$, complete homogeneous symmetric functions $h_r$ and Schur functions $s_\lambda$. Since $\Lambda_\Q$ is freely generated by the $e_r$, there is a ring homomorphism $e_r\mapsto e_r^G$; it sends $h_r$ to $h^G_r$, and we write $s^G_\lambda$ for the image of $s_\lambda$. For $0\le K<m$ the hook partition $(m-K,1^K)$ has first part $m-K$ followed by $K$ parts equal to $1$, and the classical hook expansion $s_{(m-K,1^K)}=\sum_{r=0}^K(-1)^{K-r}e_rh_{m-r}$ maps to the same identity for $s^G$. Since $e^G_r(q,q^2,\dots,q^B)=A_{B,r}(q)$, comparing with the definition of $E_{B,K}$ gives
+\begin{equation}\label{eq:graph-schur}
+P_{B,K,m}(q)=s^G_{(m-K,1^K)}(q,q^2,\dots,q^B).
+\end{equation}
+Thus each bounded remainder is a principal specialization of a graph-Schur hook.
+
+\subsection{Chromatic hook coefficients}
+The binomial weight of Proposition~\ref{prop:remainder} is a specialization of a formula of Kaliszewski \cite[Theorem~1.1]{Kaliszewski}. For a finite graph $F$, its chromatic symmetric function is $X_F=\sum_\kappa\prod_{v\in V(F)}\zeta_{\kappa(v)}$ in commuting variables $\zeta_1,\zeta_2,\dots$, where $\kappa$ runs over proper colourings $\kappa:V(F)\to\Z_{>0}$ (adjacent vertices receive different colours). Let $\nu=(\nu_1,\dots,\nu_B)\in\Z_{\ge0}^B$ with $m=\sum_j\nu_j\ge1$. Replace vertex $j$ of the path by a clique of $\nu_j$ labelled vertices and join neighbouring cliques completely; call the resulting graph $G_\nu$. The \emph{content} of a heap is its vector of label multiplicities. An acyclic orientation of $G_\nu$ restricts to a total order on each clique, and once these clique orders are fixed, acyclic orientations correspond exactly to the heaps of content $\nu$, with sinks corresponding to maximal pieces. So each heap of content $\nu$ corresponds to $\prod_j\nu_j!$ acyclic orientations. Kaliszewski's formula then says that, for $0\le K<m$, the coefficient of $s_{(K+1,1^{m-K-1})}$ in $X_{G_\nu}$ is
+\[
+\Bigl(\prod_j\nu_j!\Bigr)\sum_{H\text{ of content }\nu}\binom{\rho(H)-1}{K}.
+\]
+The hook here is conjugate to the one in \eqref{eq:graph-schur}, reflecting the duality between elementary and complete homogeneous functions.
+
+\subsection{Further precedents}
+The functional model of Lemma~\ref{lem:functional} goes back to Feigin and Stoyanovsky \cite{FeiginStoyanovsky} (see also their 1993 preprint, arXiv:hep-th/9308079), who treat the infinite square-coefficient algebra in variables $y_0,y_1,\dots$ and its dual description by Vandermonde squares. Setting $y_i=0$ for $i\ge B$ gives $C_B$: the surviving relations are all $2B-1$ coefficients of the bounded square. The finite degree bounds give Lemma~\ref{lem:functional}, from which we derived the quadratic Gr\"obner basis. M\'endez \cite{Mendez} studies restricted compositions and inverse languages using Koszul-type inversion. Bai, Gorsky and Kivinen \cite{BaiGorskyKivinen} study finite jet algebras defined by only the first $B$ square coefficients; our quotient imposes all $2B-1$ of them, so the two finite algebras are different. Hwang \cite{Hwang} gives further context for heaps and noncommutative symmetric functions attached to posets.
+
+\subsection{An open problem}
+Corollary~\ref{cor:stable} interprets the highest-weight multiplicities $\mu_j$ by boundary words for $j<B-2K$. A positive model, by words or heaps, for every $\mu_j$ with $0\le j\le\lfloor N/2\rfloor$ is still missing. The first finite-bound correction is a single heap, but later corrections interact. Such a model would give a combinatorial explanation of the whole interval expansion \eqref{eq:intervals}.
+
+\section*{Statements and declarations}
+
+\noindent\textbf{Funding.} The author received no funding for this work.
+
+\smallskip\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\smallskip\noindent\textbf{Data and code availability.} No external data were used. The results are proved in the article. Independent verification programs (exact arithmetic) are available at \url{https://github.com/ramanujamath/rogers-ramanujan-heaps-koszul-unimodality}.
+
+\smallskip\noindent\textbf{Use of generative AI.} ChatGPT (OpenAI) was used to assist with the research and preparation of the original manuscript. Claude (Anthropic) was used to revise the exposition, audit the arguments, and write the verification programs. The author is responsible for the mathematical content and the final text.
+
+\begin{thebibliography}{99}
+
+\bibitem{Andrews}
+G.~E. Andrews, The Rogers--Ramanujan reciprocal and Minc's partition function, \emph{Pacific J. Math.} \textbf{95} (1981), 251--256.
+
+\bibitem{BaiGorskyKivinen}
+Y.~Bai, E.~Gorsky and O.~Kivinen, Quadratic ideals and Rogers--Ramanujan recursions, \emph{Ramanujan J.} \textbf{52} (2020), 67--89. \doi{10.1007/s11139-018-0127-3}
+
+\bibitem{FeiginStoyanovsky}
+B.~L. Feigin and A.~V. Stoyanovsky, Functional models for representations of current algebras and semi-infinite Schubert cells, \emph{Funct. Anal. Appl.} \textbf{28} (1994), 55--72. \doi{10.1007/BF01079010}
+
+\bibitem{Hwang}
+B.-H. Hwang, Chromatic quasisymmetric functions and noncommutative $P$-symmetric functions, \emph{S\'em. Lothar. Combin.} \textbf{89B} (2023), Article~25.
+
+\bibitem{IyuduShkarin}
+N.~Iyudu and S.~Shkarin, Two problems from the Polishchuk and Positselski book on quadratic algebras, \emph{J. Noncommut. Geom.} \textbf{12} (2018), 255--278. \doi{10.4171/JNCG/276}
+
+\bibitem{Kaliszewski}
+R.~Kaliszewski, Hook coefficients of chromatic functions, \emph{J. Comb.} \textbf{6} (2015), 327--337. \doi{10.4310/JOC.2015.v6.n3.a4}
+
+\bibitem{Krattenthaler}
+C.~Krattenthaler, The theory of heaps and the Cartier--Foata monoid, online survey, \url{https://www.mat.univie.ac.at/~kratt/artikel/heaps.pdf}.
+
+\bibitem{Mendez}
+M.~A. M\'endez, Shift-plethystic trees and Rogers--Ramanujan identities, \emph{Ramanujan J.} \textbf{55} (2021), 943--964. \doi{10.1007/s11139-020-00285-8}
+
+\bibitem{PolishchukPositselski}
+A.~Polishchuk and L.~Positselski, \emph{Quadratic Algebras}, University Lecture Series~37, American Mathematical Society, Providence, RI, 2005. \doi{10.1090/ulect/037}
+
+\bibitem{Viennot1}
+X.~G. Viennot, Heaps of pieces. I. Basic definitions and combinatorial lemmas, in \emph{Combinatoire \'enum\'erative} (G.~Labelle and P.~Leroux, eds.), Lecture Notes in Math.~1234, Springer, 1986, 321--350. \doi{10.1007/BFb0072524}
+
+\bibitem{Viennot2}
+X.~G. Viennot, Bijections for the Rogers--Ramanujan reciprocal, \emph{J. Indian Math. Soc. (N.S.)} \textbf{52} (1987), 171--183.
+
+\end{thebibliography}
+
+\end{document}
